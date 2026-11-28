@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Hip Torque Estimation for Exoskeletons | Rafay Mahmood</title>
+  <meta name="description" content="Real-Time Hip Torque Estimation for Exoskeletons by Rafay Mahmood: a physics-based estimator of human hip torque running on an NVIDIA Jetson from four leg-worn IMUs, benchmarked against motion capture.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Real-Time Hip Torque Estimation for Exoskeletons | Rafay Mahmood">
+  <meta property="og:description" content="Real-Time Hip Torque Estimation for Exoskeletons by Rafay Mahmood: a physics-based estimator of human hip torque running on an NVIDIA Jetson from four leg-worn IMUs, benchmarked against motion capture.">
+  <meta property="og:url" content="https://mrmahmood21.github.io/projects/exoskeleton-hip-torque-estimation.html">
+  <meta property="og:image" content="https://mrmahmood21.github.io/assets/img/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#5a3e9b">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Set before CSS loads: marks JS as available and applies a saved theme without a flash. -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">RM</span>
+          <span>Rafay Mahmood
+            <span class="brand__role">Robotics Control &amp; RL</span>
+          </span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <ul class="nav__list" id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- PAGE HEADER: title and fact box (timeline, context, tools by mode) -->
+    <section class="page-head page-head--article">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../projects.html">Projects</a> &rsaquo; Real-Time Hip Torque Estimation for Exoskeletons</p>
+        <p class="eyebrow">State Estimation &amp; Wearable Robotics</p>
+        <h1 class="rule">Real-Time Hip Torque Estimation for Exoskeletons</h1>
+
+        <dl class="meta">
+          <div>
+            <dt>Timeline</dt>
+            <dd>September 2025 &ndash; Present</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>M.S. thesis research, MetaMobility Lab, Carnegie Mellon University</dd>
+          </div>
+          <div class="meta__tools">
+            <dt>Tools</dt>
+            <dd><span class="meta__mode">Hardware</span> NVIDIA Jetson, four leg-worn BNO055 IMUs, I&sup2;C multiplexer board</dd>
+            <dd><span class="meta__mode">Validation</span> Vicon motion capture, OpenSim inverse dynamics</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- BODY: one IMRD/IDEC paragraph, then the results table -->
+    <section class="section section--tight">
+      <div class="wrap imrd">
+
+        <p class="summary">An exoskeleton that assists walking works best when it knows how much torque the wearer&rsquo;s own
+          joints are producing, but measuring that directly takes a motion-capture lab and force plates. The
+          objective of this project is to estimate human hip torque in real time from wearable sensors alone. I
+          built a physics-based estimator, a nonlinear disturbance observer, that runs on an NVIDIA Jetson from four
+          leg-worn IMUs and needs no training data and no subject-specific tuning beyond height, mass, and segment
+          lengths. Its model rests on closed-form Euler-Lagrange dynamics that I derived for a 4-DoF biped, which
+          run 178 times faster than the numerical model (74&nbsp;&micro;s versus 13.2&nbsp;ms per step), and I
+          derived a fuller 8-DoF model to confirm those dynamics and the ground truth offline. I also brought up the
+          sensing pipeline end to end: I built the IMU and I&sup2;C multiplexer integration board, raised the IMU
+          read rate 1.8 times with grouped register reads, and cut estimator latency from about 115&nbsp;ms to
+          68&nbsp;ms (Table&nbsp;1). Along the way, I diagnosed I&sup2;C bus faults and added channel-select retry
+          logic so that a failed read can never assign one leg&rsquo;s data to the other, and I replaced the
+          BNO055&rsquo;s drifting onboard fusion with raw-sensor mode and a VQF orientation filter. I am now
+          leading a real-time benchmark of the estimator against OpenSim inverse dynamics from Vicon motion capture,
+          alongside small neural-network estimators trained on the same four IMUs, across 88 trials from 6 subjects
+          spanning walking speeds, slopes, speed changes, and running (Table&nbsp;1). I built the ground-truth
+          processing and analysis pipeline for this benchmark and am writing it up as a paper. Building on this
+          work, I am also leading a second project that uses vision-language models to give exoskeletons context,
+          mapping the user&rsquo;s egocentric view and preference rankings to personalized assistance.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption><span class="fig-label">Table 1.</span> System and benchmark at a glance</caption>
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">IMU read rate</th><td>23.7 to 42.6 Hz (1.8&times;)</td></tr>
+              <tr><th scope="row">Estimator latency</th><td>About 115 ms to 68 ms</td></tr>
+              <tr><th scope="row">Closed-form 4-DoF dynamics</th><td>74 &micro;s per step, 178&times; faster than the numerical model</td></tr>
+              <tr><th scope="row">Orientation</th><td>Raw-sensor IMU mode with a VQF filter</td></tr>
+              <tr><th scope="row">Benchmark ground truth</th><td>OpenSim inverse dynamics from Vicon motion capture</td></tr>
+              <tr><th scope="row">Benchmark data</th><td>88 trials, 6 subjects</td></tr>
+              <tr><th scope="row">Conditions</th><td>Level walking at 0.4&ndash;1.6 m/s, &plusmn;10&deg; slopes, speed changes, running at 2.0 m/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="btn btn--ghost" href="../projects.html">&larr; All projects</a>
+          <a class="btn btn--ghost" href="flashsac-adaptive-training.html">FlashSAC Replication and Extension &rarr;</a>
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__row">
+        <p class="footer__name">Rafay Mahmood</p>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li>mrmahmoo@andrew.cmu.edu</li>
+          <li><a href="https://github.com/mrmahmood21" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rafay-mahmood-pa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="footer__bottom">&copy; 2026 Rafay Mahmood. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

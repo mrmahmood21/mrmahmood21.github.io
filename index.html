@@ -93,12 +93,13 @@
             improving existing ones.</p>
           <p>I&rsquo;m an M.S. student at Carnegie Mellon University (graduating May 2027), where my
             research in the MetaMobility Lab focuses on wearable robotics. I built a real-time,
-            physics-based estimator of human hip torque that runs on an NVIDIA Jetson from body-worn
-            IMUs and needs no training data, and I&rsquo;m validating it against motion capture and a
-            data-driven estimator across walking speeds, slopes, and running. I&rsquo;m also starting
-            a project that uses vision-language models to give exoskeletons context about the
-            user&rsquo;s surroundings, so assistance can be personalized to each user with less
-            feedback.</p>
+            physics-based estimator of human hip torque that runs on an NVIDIA Jetson from four
+            leg-worn IMUs and needs no training data, and I&rsquo;m leading its benchmark against
+            motion capture and learned estimators across walking speeds, slopes, and running, which
+            I&rsquo;m writing up as a paper (<a href="projects/exoskeleton-hip-torque-estimation.html">read
+            more about the estimator</a>). I&rsquo;m also leading a second project that uses
+            vision-language models to give exoskeletons context about the user&rsquo;s surroundings,
+            so assistance can be personalized to each user with less feedback.</p>
           <p>I&rsquo;m especially interested in robot control and robot learning for locomotion,
             whether on exoskeletons, humanoids, or any other robot, as well as in human-robot
             interaction. I aspire to help bridge the gap between robotics, AI, and people, leaving a
@@ -112,46 +113,66 @@
         <dl class="skills-grid">
           <div>
             <dt>Robotic Systems</dt>
-            <dd>Mechatronics
-              <span class="dot">&middot;</span> Embedded hardware
-              <span class="dot">&middot;</span> Sensor integration
-              <span class="dot">&middot;</span> CAD
-              <span class="dot">&middot;</span> Hardware design</dd>
+            <dd>Mechatronics&nbsp;<span class="dot">&middot;</span>
+              Embedded hardware (Jetson, Teensy, ESP-12S)&nbsp;<span class="dot">&middot;</span>
+              Sensor integration (IMUs, I&sup2;C)&nbsp;<span class="dot">&middot;</span>
+              H-bridge motor drivers&nbsp;<span class="dot">&middot;</span>
+              Schematic capture (KiCad)&nbsp;<span class="dot">&middot;</span>
+              CAD and FEA (SolidWorks)&nbsp;<span class="dot">&middot;</span>
+              3D printing</dd>
           </div>
           <div>
             <dt>Controls and Modeling</dt>
-            <dd>Nonlinear dynamics
-              <span class="dot">&middot;</span> Rigid-body dynamics (Euler-Lagrange)
-              <span class="dot">&middot;</span> State estimation
-              <span class="dot">&middot;</span> Observers
-              <span class="dot">&middot;</span> LQR
-              <span class="dot">&middot;</span> MPC
-              <span class="dot">&middot;</span> Kalman filtering
-              <span class="dot">&middot;</span> Adaptive control</dd>
+            <dd>PID&nbsp;<span class="dot">&middot;</span>
+              LQR&nbsp;<span class="dot">&middot;</span>
+              MPC&nbsp;<span class="dot">&middot;</span>
+              Adaptive control (MRAC)&nbsp;<span class="dot">&middot;</span>
+              Nonlinear dynamics&nbsp;<span class="dot">&middot;</span>
+              Rigid-body dynamics (Euler-Lagrange)&nbsp;<span class="dot">&middot;</span>
+              Path planning (A*)</dd>
+          </div>
+          <div>
+            <dt>State Estimation</dt>
+            <dd>Nonlinear disturbance observers&nbsp;<span class="dot">&middot;</span>
+              Kalman filtering&nbsp;<span class="dot">&middot;</span>
+              EKF&nbsp;<span class="dot">&middot;</span>
+              IMU sensor fusion (VQF, Madgwick)&nbsp;<span class="dot">&middot;</span>
+              Signal processing</dd>
           </div>
           <div>
             <dt>Robot Learning</dt>
-            <dd>Deep learning
-              <span class="dot">&middot;</span> Reinforcement learning (actor-critic)
-              <span class="dot">&middot;</span> Teacher-student imitation learning
-              <span class="dot">&middot;</span> Machine learning</dd>
+            <dd>Deep learning (PyTorch)&nbsp;<span class="dot">&middot;</span>
+              Reinforcement learning (soft actor-critic)&nbsp;<span class="dot">&middot;</span>
+              Teacher-student imitation learning&nbsp;<span class="dot">&middot;</span>
+              Machine learning</dd>
           </div>
           <div>
             <dt>Simulation and Optimization</dt>
-            <dd>MuJoCo
-              <span class="dot">&middot;</span> Webots
-              <span class="dot">&middot;</span> Trajectory optimization
-              <span class="dot">&middot;</span> Derivative-free optimization (CMA-ES)</dd>
+            <dd>MuJoCo&nbsp;<span class="dot">&middot;</span>
+              Isaac Lab&nbsp;<span class="dot">&middot;</span>
+              Webots&nbsp;<span class="dot">&middot;</span>
+              Simulink&nbsp;<span class="dot">&middot;</span>
+              Trajectory optimization&nbsp;<span class="dot">&middot;</span>
+              Derivative-free optimization (CMA-ES)</dd>
+          </div>
+          <div>
+            <dt>Programming and Tools</dt>
+            <dd>Python&nbsp;<span class="dot">&middot;</span>
+              C++&nbsp;<span class="dot">&middot;</span>
+              MATLAB&nbsp;<span class="dot">&middot;</span>
+              Linux&nbsp;<span class="dot">&middot;</span>
+              Git&nbsp;<span class="dot">&middot;</span>
+              AWS</dd>
           </div>
           <div class="full">
             <dt>Human-Centered Robotics</dt>
-            <dd>Lower-limb exoskeletons
-              <span class="dot">&middot;</span> Human-in-the-loop optimization
-              <span class="dot">&middot;</span> Gait analysis
-              <span class="dot">&middot;</span> Motion capture (Vicon)
-              <span class="dot">&middot;</span> Force plates
-              <span class="dot">&middot;</span> OpenSim
-              <span class="dot">&middot;</span> Human-subject data collection</dd>
+            <dd>Lower-limb exoskeletons&nbsp;<span class="dot">&middot;</span>
+              Human-in-the-loop optimization&nbsp;<span class="dot">&middot;</span>
+              Gait analysis&nbsp;<span class="dot">&middot;</span>
+              Motion capture (Vicon)&nbsp;<span class="dot">&middot;</span>
+              Force plates (Bertec)&nbsp;<span class="dot">&middot;</span>
+              OpenSim inverse dynamics&nbsp;<span class="dot">&middot;</span>
+              Human-subject data collection</dd>
           </div>
         </dl>
       </div>
