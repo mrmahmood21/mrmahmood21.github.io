@@ -69,7 +69,7 @@
           </div>
           <div class="meta__tools">
             <dt>Tools</dt>
-            <dd><span class="meta__mode">Software</span> Python, MuJoCo, CMA-ES</dd>
+            <dd><span class="meta__mode">Software</span> Python, MuJoCo (MJCF), CMA-ES</dd>
           </div>
         </dl>
       </div>
@@ -82,8 +82,8 @@
         <p class="summary">Robots that throw, kick, or strike objects must choose a few launch parameters well enough to land
           on target despite drag, wind, and uneven ground, and golf is a compact, measurable version of that
           problem. The objective was to plan shots that reach the hole in as few strokes as possible on three
-          simulated courses of increasing difficulty (Figure&nbsp;1). To do that, I built a MuJoCo
-          simulation with aerodynamic drag, wind, and terrain-dependent rolling friction, along with a CMA-ES
+          simulated courses of increasing difficulty (Figure&nbsp;1). To do that, I built the MJCF models
+          and a MuJoCo simulation with aerodynamic drag, wind, and terrain-dependent rolling friction, along with a CMA-ES
           framework that searches over launch parameters. That framework first optimized a 16-parameter robot-arm
           swing (aim, backswing, and 14 joint torques), but club&ndash;ball contact made outcomes too noisy to
           converge, so I reduced the search to a 3-parameter launch model and added restarts with a shrinking

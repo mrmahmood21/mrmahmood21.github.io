@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlashSAC Replication and Extension | Rafay Mahmood</title>
-  <meta name="description" content="FlashSAC Replication and Extension by Rafay Mahmood: off-policy reinforcement learning for Unitree G1 and H1 humanoid velocity tracking in Isaac Lab, testing replay, discount, and architecture variants against FlashSAC.">
+  <meta name="description" content="FlashSAC Replication and Extension by Rafay Mahmood: off-policy reinforcement learning for Unitree G1 and H1 humanoid velocity tracking in Isaac Lab, testing replay, discount, architecture, and critic variants against FlashSAC.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FlashSAC Replication and Extension | Rafay Mahmood">
-  <meta property="og:description" content="FlashSAC Replication and Extension by Rafay Mahmood: off-policy reinforcement learning for Unitree G1 and H1 humanoid velocity tracking in Isaac Lab, testing replay, discount, and architecture variants against FlashSAC.">
+  <meta property="og:description" content="FlashSAC Replication and Extension by Rafay Mahmood: off-policy reinforcement learning for Unitree G1 and H1 humanoid velocity tracking in Isaac Lab, testing replay, discount, architecture, and critic variants against FlashSAC.">
   <meta property="og:url" content="https://mrmahmood21.github.io/projects/flashsac-adaptive-training.html">
   <meta property="og:image" content="https://mrmahmood21.github.io/assets/img/headshot.jpg">
   <meta name="twitter:card" content="summary">
@@ -90,16 +90,18 @@
           (a linear bottleneck and SwiGLU). To make every run trustworthy, I fixed a CUDA-graph bug in the LaBER
           update, verified the sampler with unit tests and a CPU check, and built AWS run scripts that confirm each
           run from its saved checkpoints, since the simulator occasionally crashed at startup while still reporting
-          success. None of the variants beat FlashSAC&rsquo;s defaults (Table&nbsp;1). LaBER and SwiGLU performed
+          success. None of my variants beat FlashSAC&rsquo;s defaults (Table&nbsp;1). LaBER and SwiGLU performed
           about the same as the baseline, while the higher discount factor and the linear bottleneck both lowered
           return on rough terrain, the bottleneck significantly on both robots. With only 3 seeds per variant, only
-          these larger drops are conclusive, but they steered the team away from replay and architecture changes and
-          toward the critic, and I am now testing an online critic without a target network that uses asymmetric
-          observations.</p>
+          these larger drops are conclusive, but together they ruled out replay, discount, and block-architecture
+          changes and pointed the team to the critic. The team&rsquo;s final critic design drops the target network,
+          uses a single wider critic, and gives the critic noise-free copies of the policy&rsquo;s observations, and
+          it raised return on rough-terrain G1 by about 9% over the team&rsquo;s baseline. How the critic learns
+          therefore mattered more than how experience is sampled or how the networks are built.</p>
 
         <div class="table-wrap">
           <table class="data-table">
-            <caption><span class="fig-label">Table 1.</span> Rough-terrain return by variant (3 seeds each)</caption>
+            <caption><span class="fig-label">Table 1.</span> Rough-terrain return for the variants I ran (3 seeds each)</caption>
             <thead>
               <tr><th scope="col">Variant</th><th scope="col">Unitree G1</th><th scope="col">Unitree H1</th></tr>
             </thead>
