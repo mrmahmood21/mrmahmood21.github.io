@@ -72,18 +72,20 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Self-driving vehicles must stay in their lane and obey road signs using what their cameras see. This
-          project&rsquo;s objective was to make a small prebuilt mobile robot drive a road course on its own,
-          following the lane line and responding to signs and intersections. I programmed the robot directly on
-          its onboard Linux computer over SSH, rather than in simulation, and steered it by tracking the yellow lane
-          line in the onboard RGB camera image (Figure&nbsp;1). For signs, I used an interactive notebook on the
-          robot to collect labeled camera images, train a PyTorch classifier to separate plain road, stop signs, and
+        <p class="summary">Self-driving vehicles can make roads safer only if they stay in their lane and obey
+          road signs using what their cameras see. The objective of this project was to make a small prebuilt
+          mobile robot drive a road course on its own, following the lane line and responding to signs and
+          intersections. To meet this objective, I programmed the robot directly on its onboard Linux computer
+          over SSH, rather than in simulation, and steered it by tracking the yellow lane line in the onboard
+          RGB camera image (Figure&nbsp;1). For signs, I used an interactive notebook on the robot to collect
+          labeled camera images, train a PyTorch classifier to separate plain road, stop signs, and
           speed-limit signs, and run it live (Figure&nbsp;2); each detected sign, turn, or intersection then
-          triggered the matching behavior of stopping, changing speed, or turning. In live tests, the classifier
-          reported plain road at 0.96 confidence (Figure&nbsp;2) and recognized a stop sign at 0.71
-          (Figure&nbsp;3), after training on 55 stop-sign examples that reached 90.3% training accuracy in 3 epochs
-          (Table&nbsp;1). The lower confidence on stop signs than on plain road points to the small dataset as the
-          main limit, so more varied examples would make the robot&rsquo;s responses to signs more reliable.</p>
+          triggered the matching behavior of stopping, changing speed, or turning. In live testing, the
+          classifier reported plain road at 0.96 confidence (Figure&nbsp;2) and recognized a stop sign at 0.71
+          (Figure&nbsp;3), after training on 55 stop-sign examples that reached 90.3% training accuracy in 3
+          epochs (Table&nbsp;1). These results suggest that the small dataset was the main limit, since the
+          classifier was less confident on stop signs than on plain road, so more varied examples would make
+          the robot&rsquo;s responses to signs more reliable.</p>
 
         <figure class="figure--portrait">
           <img src="../assets/img/line/line-following.jpg" alt="The robot camera view in a notebook output panel: a road with a yellow dashed centre line, a red dot marking the detected line point, and a steering value of -85.0 overlaid." width="750" height="1000" loading="lazy">

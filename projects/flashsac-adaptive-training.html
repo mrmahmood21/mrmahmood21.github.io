@@ -80,24 +80,27 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Humanoid robots increasingly learn to walk in simulation through reinforcement learning, and
-          off-policy methods promise to make that training faster by reusing past experience. FlashSAC is a recent
-          soft actor-critic algorithm built for fast, stable training on high-dimensional robot control. In a
-          six-person team, we are reproducing FlashSAC on velocity tracking for the Unitree G1 and H1 humanoids on
-          flat and rough terrain in Isaac Lab, and testing changes that might improve it, training each variant for
-          50 million steps over 3 seeds on AWS GPUs. I ran 48 of those runs, covering three kinds of change: LaBER
-          replay sampling in place of uniform sampling, a discount factor of 0.995, and alternative network blocks
-          (a linear bottleneck and SwiGLU). To make every run trustworthy, I fixed a CUDA-graph bug in the LaBER
-          update, verified the sampler with unit tests and a CPU check, and built AWS run scripts that confirm each
-          run from its saved checkpoints, since the simulator occasionally crashed at startup while still reporting
-          success. None of my variants beat FlashSAC&rsquo;s defaults (Table&nbsp;1). LaBER and SwiGLU performed
-          about the same as the baseline, while the higher discount factor and the linear bottleneck both lowered
-          return on rough terrain, the bottleneck significantly on both robots. With only 3 seeds per variant, only
-          these larger drops are conclusive, but together they ruled out replay, discount, and block-architecture
-          changes and pointed the team to the critic. The team&rsquo;s final critic design drops the target network,
-          uses a single wider critic, and gives the critic noise-free copies of the policy&rsquo;s observations, and
-          it raised return on rough-terrain G1 by about 9% over the team&rsquo;s baseline. How the critic learns
-          therefore mattered more than how experience is sampled or how the networks are built.</p>
+        <p class="summary">Humanoid robots could one day take on physically demanding work alongside people,
+          and they increasingly learn to walk in simulation through reinforcement learning, where off-policy
+          methods promise faster training by reusing past experience. FlashSAC is a recent soft actor-critic
+          algorithm built for fast, stable training on high-dimensional robot control. The objective of our
+          six-person team was to reproduce FlashSAC on velocity tracking for the Unitree G1 and H1 humanoids
+          on flat and rough terrain in Isaac Lab, and to find changes that improve it. To meet this objective,
+          we trained each variant for 50 million steps over 3 seeds on AWS GPUs. I ran 48 of those runs,
+          covering three kinds of change: LaBER replay sampling in place of uniform sampling, a discount
+          factor of 0.995, and alternative network blocks (a linear bottleneck and SwiGLU). To make every run
+          trustworthy, I fixed a CUDA-graph bug in the LaBER update, verified the sampler with unit tests and
+          a CPU check, and built AWS run scripts that confirm each run from its saved checkpoints, since the
+          simulator occasionally crashed at startup while still reporting success. In testing, none of my
+          variants beat FlashSAC&rsquo;s defaults (Table&nbsp;1): LaBER and SwiGLU performed about the same as
+          the baseline, while the higher discount factor and the linear bottleneck both lowered return on
+          rough terrain, the bottleneck significantly on both robots. With only 3 seeds per variant, only
+          these larger drops are conclusive, but together they ruled out replay, discount, and
+          block-architecture changes and pointed the team to the critic. The team&rsquo;s final critic design
+          drops the target network, uses a single wider critic, and gives the critic noise-free copies of the
+          policy&rsquo;s observations, and it raised return on rough-terrain G1 by about 9% over the
+          team&rsquo;s baseline. These results show that how the critic learns mattered more than how
+          experience is sampled or how the networks are built.</p>
 
         <div class="table-wrap">
           <table class="data-table">

@@ -28,6 +28,4 @@ assets/
   img/favicon.svg       Gradient RM monogram favicon
   img/<project>/        Project images, one folder per project
   resume.pdf            One-page resume
-memo/
-  justification-memo.md
 ```

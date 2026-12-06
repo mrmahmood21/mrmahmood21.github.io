@@ -83,7 +83,7 @@
             <ul>
               <li>Thesis: Exoskeleton Control and State Estimation</li>
               <li>Coursework: Robot Learning, Optimal Control &amp; RL, Modern Control Theory, Deep
-                Learning</li>
+                Learning, AI &amp; ML for Engineers, Mechatronics</li>
             </ul>
           </div>
           <div class="entry">
@@ -95,13 +95,41 @@
           </div>
         </div>
 
+        <!-- TECHNICAL SKILLS: placed right after Education so skimmers find it first -->
+        <div class="resume__block">
+          <h2>Technical Skills</h2>
+          <dl class="skills-grid">
+            <div class="full">
+              <dt>Controls &amp; Estimation</dt>
+              <dd>PID, LQR, MPC, MRAC, Rigid-Body Dynamics, A* Planning, Kalman Filter/EKF, NDO, IMU
+                Fusion (VQF, Madgwick)</dd>
+            </div>
+            <div class="full">
+              <dt>Robot Learning &amp; Simulation</dt>
+              <dd>PyTorch, RL (SAC), Isaac Lab, MuJoCo (MJCF), Webots, Simulink, CMA-ES</dd>
+            </div>
+            <div>
+              <dt>Programming</dt>
+              <dd>Python, C++, MATLAB</dd>
+            </div>
+            <div>
+              <dt>Embedded &amp; Hardware</dt>
+              <dd>Linux, NVIDIA Jetson, Teensy 4.1, ESP-12S, Arduino, I2C, CAN</dd>
+            </div>
+            <div class="full">
+              <dt>Design &amp; Lab Tools</dt>
+              <dd>SolidWorks (CAD/FEA), Autodesk Inventor, KiCad, Vicon, OpenSim, Git, AWS</dd>
+            </div>
+          </dl>
+        </div>
+
         <!-- EXPERIENCE -->
         <div class="resume__block">
           <h2>Research &amp; Professional Experience</h2>
 
           <div class="entry">
             <div class="entry__head">
-              <h4>Graduate Exoskeleton Researcher</h4>
+              <h4><a href="projects/exoskeleton-hip-torque-estimation.html">Graduate Exoskeleton Researcher</a></h4>
               <span class="entry__when">September 2025 &ndash; Present</span>
             </div>
             <p class="entry__where">MetaMobility Lab, Carnegie Mellon University &middot; Pittsburgh, PA</p>
@@ -109,33 +137,19 @@
               <li>Built a real-time, physics-based human hip torque estimator (nonlinear disturbance
                 observer) on an NVIDIA Jetson from four IMUs, with closed-form dynamics 178&times;
                 faster than the numerical model and no training data</li>
-              <li>Leading its validation study against OpenSim inverse dynamics from motion capture
-                across walking speeds, slopes, speed changes, and running (88 trials, 6 subjects),
-                benchmarking it against an ML estimator</li>
-              <li>Brought up the sensing pipeline: built the IMU and I&sup2;C mux integration board,
-                raised IMU read rate 1.8&times; with grouped register reads, and cut estimator
-                latency from ~115 to 68 ms</li>
+              <li>Developed the ground-truth and analysis pipeline for its benchmark against OpenSim
+                inverse dynamics from motion capture (88 trials, 6 subjects) across walking speeds,
+                slopes, speed changes, and running</li>
+              <li>Built the IMU and I&sup2;C mux integration board, raising IMU read rate 1.8&times;
+                and cutting latency from ~115 to 68 ms</li>
               <li>Diagnosed I&sup2;C bus faults and drifting BNO055 onboard fusion, becoming the
                 lab&rsquo;s go-to for BNO055 debugging; built an error budget showing sensing is only
                 ~20% of estimator error</li>
-              <li>Prototyped a small learned correction (~3k weights, 8.5 &micro;s per sample) on the
-                estimator&rsquo;s outputs that lowered error in every trial under
-                leave-one-subject-out testing</li>
-            </ul>
-          </div>
-
-          <div class="entry">
-            <div class="entry__head">
-              <h4>Undergraduate KINARM Robot Researcher</h4>
-              <span class="entry__when">August 2024 &ndash; May 2025</span>
-            </div>
-            <p class="entry__where">Sensorimotor Neuroscience and Learning Lab, The Pennsylvania
-              State University &middot; University Park, PA</p>
-            <ul>
-              <li>Developed a nonlinear Simulink neuromuscular model combining vestibular,
-                proprioceptive, and saccadic eye-movement feedback with an inverted-pendulum
-                controller to simulate responses to mechanical perturbations and generate synthetic
-                data for comparison with KINARM data</li>
+              <li>Trained small neural networks (~2&ndash;8k parameters) on the same four IMUs that
+                reached R&sup2; 0.85 under leave-one-subject-out testing, including on running never
+                seen in training</li>
+              <li>Began a second project using a vision-language model to map egocentric visual
+                context and user preference rankings to personalized exoskeleton assistance</li>
             </ul>
           </div>
 
@@ -146,16 +160,27 @@
             </div>
             <p class="entry__where">Westinghouse Electric Company &middot; Cranberry, PA</p>
             <ul>
-              <li>Designed encapsulation segmentation and heat puck models in SolidWorks and
-                Autodesk Inventor Pro, and updated the instrumentation and shielding design document
-                2 months ahead of internal design review</li>
+              <li>Designed shielding and heat puck models in SolidWorks and Inventor; updated the
+                design spec 2 months early</li>
             </ul>
           </div>
         </div>
 
-        <!-- SELECTED PROJECTS: links into the project pages -->
+        <!-- PROJECTS: each title links to its project page -->
         <div class="resume__block">
           <h2>Projects</h2>
+          <div class="entry">
+            <div class="entry__head">
+              <h4><a href="projects/flashsac-adaptive-training.html">FlashSAC Replication and Extension</a></h4>
+              <span class="entry__when">October 2026 &ndash; Present</span>
+            </div>
+            <p class="entry__where">Python, PyTorch, Isaac Lab, AWS</p>
+            <ul>
+              <li>Ran off-policy RL (FlashSAC) in Isaac Lab for Unitree G1 and H1 locomotion over 48
+                runs of replay, discount, and architecture variants, ruling these out and pointing
+                the team to a critic design that raised Rough-G1 return 9%</li>
+            </ul>
+          </div>
           <div class="entry">
             <div class="entry__head">
               <h4><a href="projects/golf-shot-optimization.html">Golf Shot Optimization</a></h4>
@@ -163,66 +188,47 @@
             </div>
             <p class="entry__where">Python, MuJoCo, CMA-ES</p>
             <ul>
-              <li>Built a MuJoCo golf simulation and CMA-ES optimizer that holed shots on two
-                courses within 144 rollouts and cut a hazard course from 3 to 2 strokes via
-                full-horizon sequence planning</li>
+              <li>Built the MJCF models for a MuJoCo golf simulation and a CMA-ES optimizer that holed
+                shots on two courses within 144 rollouts and cut a hazard course from 3 to 2 strokes
+                via full-horizon sequence planning</li>
             </ul>
           </div>
           <div class="entry">
             <div class="entry__head">
-              <h4><a href="projects/autonomous-vehicle-control.html">Vehicle</a> and <a href="projects/fault-tolerant-quadrotor.html">Quadrotor</a> Control</h4>
-              <span class="entry__when">October 2025 &ndash; December 2025</span>
+              <h4><a href="projects/fault-tolerant-quadrotor.html">Fault-Tolerant Quadrotor Control</a></h4>
+              <span class="entry__when">November 2025 &ndash; December 2025</span>
             </div>
-            <p class="entry__where">Python, Webots, LQR, MRAC, A*</p>
+            <p class="entry__where">Python, Webots, MRAC, LQR</p>
             <ul>
-              <li>Designed an integral-augmented LQR lateral controller with PID speed control and
-                A* planning to overtake a slower simulated vehicle, holding 0.50 m mean cross-track
-                error over a full track loop</li>
               <li>Designed an MRAC controller that kept a simulated quadrotor tracking altitude
-                commands through a 67.2% motor thrust loss that crashed the LQR baseline</li>
+                through a 67.2% thrust loss that crashed the LQR baseline, which held only at
+                50%</li>
             </ul>
           </div>
           <div class="entry">
             <div class="entry__head">
-              <h4><a href="projects/maglev-controls-education.html">Controls Education with Maglev</a></h4>
-              <span class="entry__when">October 2025 &ndash; December 2025</span>
+              <h4><a href="projects/autonomous-vehicle-control.html">Autonomous Vehicle Planning and Control</a></h4>
+              <span class="entry__when">October 2025 &ndash; November 2025</span>
             </div>
-            <p class="entry__where">C++, PID Control, Simulink, SolidWorks</p>
+            <p class="entry__where">Python, Webots, LQR, PID, A*</p>
             <ul>
-              <li>Led PID controller programming for an IR-sensed maglev system, tuning gains for
-                stable position control from a nonlinear Simulink model of the magnet dynamics, and
-                iterated housing designs in SolidWorks</li>
+              <li>Designed an integral-augmented LQR lateral controller with PID speed control and A*
+                planning to overtake a slower simulated vehicle, holding 0.50 m mean cross-track
+                error over a full track loop</li>
             </ul>
           </div>
-        </div>
-
-        <!-- TECHNICAL SKILLS -->
-        <div class="resume__block">
-          <h2>Technical Skills</h2>
-          <dl class="skills-grid">
-            <div class="full">
-              <dt>Controls</dt>
-              <dd>PID, LQR, MPC, Adaptive Control (MRAC), Nonlinear Control, State Estimation (NDO,
-                VQF, Madgwick), Rigid-Body Dynamics, Path Planning (A*), Trajectory Optimization
-                (CMA-ES)</dd>
+          <div class="entry">
+            <div class="entry__head">
+              <h4><a href="projects/tracheostomy-suctioning-system.html">Automatic Tracheostomy Suctioning System</a></h4>
+              <span class="entry__when">January 2025 &ndash; May 2025</span>
             </div>
-            <div>
-              <dt>Programming</dt>
-              <dd>Python, MATLAB, C++</dd>
-            </div>
-            <div>
-              <dt>Robotics &amp; ML</dt>
-              <dd>PyTorch, MuJoCo, Webots, Simulink, NumPy, pandas, OpenSim</dd>
-            </div>
-            <div>
-              <dt>Embedded</dt>
-              <dd>Linux, NVIDIA Jetson, I2C/CAN</dd>
-            </div>
-            <div>
-              <dt>Software</dt>
-              <dd>SolidWorks, Autodesk Inventor, KiCad, Git, Vicon Motion Capture</dd>
-            </div>
-          </dl>
+            <p class="entry__where">ESP-12S, SolidWorks, 3D Printing</p>
+            <ul>
+              <li>Led a six-person team and owned the hardware stack end to end, programming an
+                ESP&#8209;12S to drive an H-bridge motor controller and stream device data over Wi-Fi to a
+                team-built app</li>
+            </ul>
+          </div>
         </div>
 
       </div>

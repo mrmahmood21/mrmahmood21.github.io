@@ -79,20 +79,21 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Robots that grasp and use objects need to know where an object&rsquo;s parts are, such as a mug&rsquo;s
-          handle or a chair&rsquo;s legs, and they often perceive objects as 3D point clouds. This project compared
-          two widely used deep-learning models for that part-segmentation task, PointNet and DGCNN, to measure how
-          much DGCNN&rsquo;s modeling of local point neighborhoods improves on PointNet&rsquo;s per-point features.
-          I trained both models in PyTorch for 50 epochs on the ShapeNet part-segmentation benchmark,
-          which spans 16 object categories, and evaluated them by mean intersection-over-union (mIoU) overall, per
-          category, and on individual objects. During training, the two losses converged almost identically, but
-          DGCNN pulled ahead in validation mIoU from roughly epoch 20 (Figure&nbsp;1). Overall, DGCNN reached 83.6%
-          mIoU against 82.9% for PointNet (Table&nbsp;1), though the gain was uneven: PointNet still led in 6 of the
-          16 categories (Figure&nbsp;2). The predictions show where DGCNN&rsquo;s advantage comes from, since both
-          models recover the main parts and differ mostly at part boundaries, where DGCNN&rsquo;s EdgeConv
-          neighborhood aggregation produces cleaner splits (Figure&nbsp;3). Local geometric context therefore
-          matters most where parts meet, while the small overall gap shows that the simpler PointNet remains
-          competitive.</p>
+        <p class="summary">Robots that help people at home or in factories need to know where an
+          object&rsquo;s parts are, such as a mug&rsquo;s handle or a chair&rsquo;s legs, before they can
+          grasp and use it, and they often perceive objects as 3D point clouds. The objective of this
+          individual project was to measure how much DGCNN&rsquo;s modeling of local point neighborhoods
+          improves part segmentation over PointNet&rsquo;s per-point features. To meet this objective, I
+          trained both models in PyTorch for 50 epochs on the ShapeNet part-segmentation benchmark, which
+          spans 16 object categories, and evaluated them by mean intersection-over-union (mIoU) overall, per
+          category, and on individual objects. In testing, the two training losses converged almost
+          identically, but DGCNN pulled ahead in validation mIoU from roughly epoch 20 (Figure&nbsp;1).
+          Overall, DGCNN reached 83.6% mIoU against 82.9% for PointNet (Table&nbsp;1), though the gain was
+          uneven: PointNet still led in 6 of the 16 categories (Figure&nbsp;2). The predictions show where
+          DGCNN&rsquo;s advantage comes from, since both models recover the main parts and differ mostly at
+          part boundaries, where DGCNN&rsquo;s EdgeConv neighborhood aggregation produces cleaner splits
+          (Figure&nbsp;3). These results show that local geometric context matters most where parts meet,
+          while the small overall gap shows that the simpler PointNet remains competitive.</p>
 
         <figure>
           <img src="../assets/img/partseg/training_curves.png" alt="Two plots over 50 epochs: training loss for PointNet and DGCNN falling together to about 0.15, and validation mIoU rising to 0.833 for DGCNN against 0.826 for PointNet." width="1934" height="656" loading="lazy">

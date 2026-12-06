@@ -79,21 +79,24 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Robots that throw, kick, or strike objects must choose a few launch parameters well enough to land
-          on target despite drag, wind, and uneven ground, and golf is a compact, measurable version of that
-          problem. The objective was to plan shots that reach the hole in as few strokes as possible on three
-          simulated courses of increasing difficulty (Figure&nbsp;1). To do that, I built the MJCF models
-          and a MuJoCo simulation with aerodynamic drag, wind, and terrain-dependent rolling friction, along with a CMA-ES
-          framework that searches over launch parameters. That framework first optimized a 16-parameter robot-arm
-          swing (aim, backswing, and 14 joint torques), but club&ndash;ball contact made outcomes too noisy to
-          converge, so I reduced the search to a 3-parameter launch model and added restarts with a shrinking
-          search radius to escape local minima near the hole. With these changes, CMA-ES holed both short courses
-          in one stroke within 9 generations, or 144 simulated shots, including a course with a 1.5&nbsp;m/s
-          crosswind and landing-terrain penalties (Figure&nbsp;2, Table&nbsp;1). On the hazard course
-          (Figure&nbsp;3), optimizing the whole shot sequence at once finished in 2 strokes, one fewer than
-          re-planning greedily after each shot (Table&nbsp;1). Together, these results show that a well-chosen
-          low-dimensional parameterization made the problem solvable, and that planning the sequence as a whole
-          outperforms choosing each shot in isolation.</p>
+        <p class="summary">Robots that throw, kick, or strike objects, from sports-training machines to
+          warehouse robots that toss packages into bins, must choose a few launch parameters well enough to
+          land on target despite drag, wind, and uneven ground, and golf is a compact, measurable version of
+          that problem. The objective of this project was to plan shots that reach the hole in as few strokes
+          as possible on three simulated courses of increasing difficulty (Figure&nbsp;1). In our three-person
+          team, I built the models, the simulation, and the optimizer. To meet this objective, I wrote MJCF
+          models for a MuJoCo simulation with aerodynamic drag, wind, and terrain-dependent rolling friction,
+          along with a CMA-ES framework that searches over launch parameters. That framework first optimized a
+          16-parameter robot-arm swing (aim, backswing, and 14 joint torques), but club&ndash;ball contact
+          made outcomes too noisy to converge, so I reduced the search to a 3-parameter launch model and added
+          restarts with a shrinking search radius to escape local minima near the hole. In testing, CMA-ES
+          holed both short courses in one stroke within 9 generations, or 144 simulated shots, including a
+          course with a 1.5&nbsp;m/s crosswind and landing-terrain penalties (Figure&nbsp;2, Table&nbsp;1). On
+          the hazard course (Figure&nbsp;3), optimizing the whole shot sequence at once finished in 2 strokes,
+          one fewer than re-planning greedily after each shot (Table&nbsp;1). These results show that a
+          well-chosen low-dimensional parameterization made the problem solvable, and that planning a sequence
+          of actions as a whole outperforms choosing each one in isolation, a lesson that applies to any robot
+          that must act several times to reach a goal.</p>
 
         <figure class="figure-set">
           <div class="figure-set__grid figure-set__grid--3">

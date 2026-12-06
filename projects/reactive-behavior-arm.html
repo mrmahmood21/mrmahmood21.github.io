@@ -77,15 +77,18 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Robots that share space with people need fast, reflexive responses as well as deliberate plans, much as
-          an animal flinches before it thinks. The objective was to produce lifelike reactive behavior from simple
-          sensor-to-action rules on a small robot arm. The arm is a 2-DoF build with a rotating base, two links, a
-          3D-printed structure, and servo-driven joints, with an IR distance sensor mounted at the far end as its
-          eyes (Figure&nbsp;1). Because the sensor rides on the arm, what the robot
-          sees depends on where it has just moved. On top of this body, I programmed distance-triggered behaviors
-          in Arduino: the base rotates continuously to scan its surroundings, and when an object appears suddenly
-          close, the arm turns away rapidly in a randomized direction. The design keeps the control logic to these
-          two rules and lets the body and sensor placement do the rest of the work.</p>
+        <p class="summary">Robots that share space with people need fast, reflexive responses to stay safe, as
+          well as deliberate plans, much as an animal flinches before it thinks. The objective of this project
+          was to produce lifelike reactive behavior from simple sensor-to-action rules on a small robot arm.
+          To meet this objective, our course team built a 2-DoF arm with a rotating base, two links, a
+          3D-printed structure, and servo-driven joints, with an IR distance sensor mounted at the far end as
+          its eyes (Figure&nbsp;1). Because the sensor rides on the arm, what the robot sees depends on where
+          it has just moved. On top of this body, I programmed two distance-triggered behaviors in Arduino:
+          the base rotates continuously to scan its surroundings, and when an object appears suddenly close,
+          the arm turns away rapidly in a randomized direction. In operation, these two rules produced the
+          intended behavior, with the arm scanning continuously and recoiling from objects that came suddenly
+          close. This result shows that reflex-like behavior does not require complex control logic when the
+          body and sensor placement do part of the work.</p>
 
         <figure>
           <img src="../assets/img/reactive/reactive-arm.jpg" alt="The arm under construction on a bench: orange 3D-printed links on a blue base, a servo at the elbow joint, and a small sensor board cable-tied at the top end, wired back to an Arduino." width="1000" height="750" loading="lazy">

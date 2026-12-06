@@ -79,17 +79,20 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">A drone whose motor degrades or fails mid-flight usually crashes, because its controller was tuned for
-          the vehicle it had before the fault. This project&rsquo;s objective was to keep a simulated quadrotor
-          tracking its commanded altitude through a sudden loss of motor thrust. As a baseline, I implemented an
-          LQR controller that tracks multi-step altitude commands in Webots. Because LQR&rsquo;s fixed gains assume
-          the nominal vehicle, I then designed a model reference adaptive controller (MRAC) that adapts its gains
-          online so the quadrotor keeps following a reference model after the fault, and I tested both controllers
-          under 50% and 67.2% thrust loss. At 50% loss, both controllers stayed stable and their altitude traces
-          nearly overlapped (Figure&nbsp;1). At 67.2% loss, however, LQR lost altitude and crashed partway through
-          the command sequence, while MRAC kept following the step commands (Figure&nbsp;2, Table&nbsp;1).
-          Adaptation therefore widened the range of faults the vehicle could survive without retuning, a property
-          that matters for any robot whose actuators wear or fail in the field.</p>
+        <p class="summary">Drones used for delivery, inspection, and emergency response usually crash when a
+          motor degrades or fails mid-flight, because their controllers were tuned for the vehicle they had
+          before the fault. The objective of this individual project was to keep a simulated quadrotor
+          tracking its commanded altitude through a sudden loss of motor thrust. To meet this objective, I
+          first implemented an LQR controller in Webots as a baseline that tracks multi-step altitude
+          commands. Because LQR&rsquo;s fixed gains assume the nominal vehicle, I then designed a model
+          reference adaptive controller (MRAC) that adapts its gains online so that the quadrotor keeps
+          following a reference model after the fault, and I tested both controllers under 50% and 67.2%
+          thrust loss. In testing, both controllers stayed stable at 50% loss, and their altitude traces
+          nearly overlapped (Figure&nbsp;1). At 67.2% loss, however, LQR lost altitude and crashed partway
+          through the command sequence, while MRAC kept following the step commands (Figure&nbsp;2,
+          Table&nbsp;1). These results show that adaptation widened the range of faults the vehicle could
+          survive without retuning, a property that matters for any robot whose actuators wear or fail in the
+          field.</p>
 
         <figure class="figure--native">
           <img src="../assets/img/quadrotor/altitude-50-thrust-loss.png" alt="Altitude plot under 50% thrust loss. The MRAC and LQR traces nearly overlap and both follow the step commands." width="640" height="480" loading="lazy">

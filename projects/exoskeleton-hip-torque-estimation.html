@@ -80,25 +80,29 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">An exoskeleton that assists walking works best when it knows how much torque the wearer&rsquo;s own
-          joints are producing, but measuring that directly takes a motion-capture lab and force plates. The
-          objective of this project is to estimate human hip torque in real time from wearable sensors alone. I
-          built a physics-based estimator, a nonlinear disturbance observer, that runs on an NVIDIA Jetson from four
-          leg-worn IMUs and needs no training data and no subject-specific tuning beyond height, mass, and segment
-          lengths. Its model rests on closed-form Euler-Lagrange dynamics that I derived for a 4-DoF biped, which
-          run 178 times faster than the numerical model (74&nbsp;&micro;s versus 13.2&nbsp;ms per step), and I
-          derived a fuller 8-DoF model to confirm those dynamics and the ground truth offline. I also brought up the
-          sensing pipeline end to end: I built the IMU and I&sup2;C multiplexer integration board, raised the IMU
-          read rate 1.8 times with grouped register reads, and cut estimator latency from about 115&nbsp;ms to
-          68&nbsp;ms (Table&nbsp;1). Along the way, I diagnosed I&sup2;C bus faults and added channel-select retry
-          logic so that a failed read can never assign one leg&rsquo;s data to the other, and I replaced the
-          BNO055&rsquo;s drifting onboard fusion with raw-sensor mode and a VQF orientation filter. I am now
-          leading a real-time benchmark of the estimator against OpenSim inverse dynamics from Vicon motion capture,
-          alongside small neural-network estimators trained on the same four IMUs, across 88 trials from 6 subjects
-          spanning walking speeds, slopes, speed changes, and running (Table&nbsp;1). I built the ground-truth
-          processing and analysis pipeline for this benchmark and am writing it up as a paper. Building on this
-          work, I am also leading a second project that uses vision-language models to give exoskeletons context,
-          mapping the user&rsquo;s egocentric view and preference rankings to personalized assistance.</p>
+        <p class="summary">Exoskeletons can help people walk farther and with less effort, and they assist
+          best when they know how much torque the wearer&rsquo;s own joints are producing, but measuring that
+          directly takes a motion-capture lab and force plates. The objective of this project is to estimate
+          human hip torque in real time from wearable sensors alone. To meet this objective, I built a
+          physics-based estimator, a nonlinear disturbance observer, that runs on an NVIDIA Jetson from four
+          leg-worn IMUs and needs no training data and no subject-specific tuning beyond height, mass, and
+          segment lengths. Its model rests on closed-form Euler-Lagrange dynamics that I derived for a 4-DoF
+          biped, and I derived a fuller 8-DoF model to confirm those dynamics and the ground truth offline. I
+          also brought up the sensing pipeline end to end: I built the IMU and I&sup2;C multiplexer
+          integration board, sped up IMU reads with grouped register reads, added channel-select retry logic
+          so that a failed read can never assign one leg&rsquo;s data to the other, and replaced the
+          BNO055&rsquo;s drifting onboard fusion with raw-sensor mode and a VQF orientation filter. As a
+          result, the closed-form dynamics run 178 times faster than the numerical model (74&nbsp;&micro;s
+          versus 13.2&nbsp;ms per step), the IMU read rate rose 1.8 times, and estimator latency fell from
+          about 115&nbsp;ms to 68&nbsp;ms (Table&nbsp;1). These results show that the estimator can run in
+          real time on wearable hardware, which made a full evaluation possible: I am now leading a real-time benchmark of
+          the estimator against OpenSim inverse dynamics from Vicon motion capture, alongside small
+          neural-network estimators trained on the same four IMUs, across 88 trials from 6 subjects spanning
+          walking speeds, slopes, speed changes, and running (Table&nbsp;1). I built the ground-truth
+          processing and analysis pipeline for this benchmark. Building on
+          this work, I am also leading a second project that uses vision-language models to give exoskeletons
+          context, mapping the user&rsquo;s egocentric view and preference rankings to personalized
+          assistance.</p>
 
         <div class="table-wrap">
           <table class="data-table">

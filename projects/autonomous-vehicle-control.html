@@ -79,19 +79,21 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Autonomous vehicles must plan a collision-free path and then follow it precisely, both on open road
-          and around slower traffic. This project&rsquo;s objective was to drive a simulated car around a full
-          track loop with low cross-track error, and then to overtake a slower lead vehicle on the way to a goal.
-          For path following, I designed a discrete-time LQR steering controller with integral action on
-          cross-track error, anti-windup, and steering-rate smoothing, paired with a PID speed controller. For
-          planning, I implemented A* search over occupancy costmaps, first on a campus map (Figure&nbsp;1) and then
-          on the road map for the overtake (Figure&nbsp;2), and fed the planned path to the LQR tracker. On the
-          full loop, the car completed the course while staying 0.50&nbsp;m from the reference path on average
-          (Figure&nbsp;3, Table&nbsp;1). The state history shows how: steering stayed nearly constant on the
-          straights, and the larger deviations were confined to brief spikes at the sharpest turns
-          (Figure&nbsp;4). With the A* path, the car also passed the lead vehicle and reached the goal
-          (Table&nbsp;1). Integral action and smoothing thus let a linear controller hold the line on a nonlinear
-          vehicle, while the spikes at the turns show where the tracker has the most room to improve.</p>
+        <p class="summary">Autonomous vehicles could make roads safer and transportation more accessible, but
+          only if they can plan a collision-free path and follow it precisely, both on open road and around
+          slower traffic. The objective of this individual project was to drive a simulated car around a full
+          track loop with low cross-track error, and then to overtake a slower lead vehicle on the way to a
+          goal. To meet this objective, I designed a discrete-time LQR steering controller with integral
+          action on cross-track error, anti-windup, and steering-rate smoothing, paired with a PID speed
+          controller. For planning, I implemented A* search over occupancy costmaps, first on a campus map
+          (Figure&nbsp;1) and then on the road map for the overtake (Figure&nbsp;2), and fed the planned path
+          to the LQR tracker. In testing, the car completed the full loop while staying 0.50&nbsp;m from the
+          reference path on average (Figure&nbsp;3, Table&nbsp;1). The state history shows how: steering
+          stayed nearly constant on the straights, and the larger deviations were confined to brief spikes at
+          the sharpest turns (Figure&nbsp;4). With the A* path, the car also passed the lead vehicle and
+          reached the goal (Table&nbsp;1). These results show that integral action and smoothing let a linear
+          controller hold the line on a nonlinear vehicle, while the spikes at the turns show where the
+          tracker has the most room to improve.</p>
 
         <figure class="figure--native">
           <img src="../assets/img/vehicle-control/astar-campus-costmap.png" alt="A* path from a start marker to a goal marker through the open corridors of a campus occupancy costmap." width="640" height="480" loading="lazy">

@@ -77,17 +77,18 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Feedback control is hard to learn from equations alone, and students build intuition faster when they
-          can change a gain and immediately see a system respond. The objective was a magnetic levitation rig that
-          demonstrates PID control interactively. As the team&rsquo;s lead for controller programming, I first
-          modeled the nonlinear dynamics of the levitating magnet in Simulink and used that model to select gains
-          for levitation both above and below the device. Those gains carried over to the hardware, where I
-          programmed and tuned a PID position controller that reads the magnet&rsquo;s height from an IR sensor. To
-          make the rig interactive, I programmed an Arduino interface with an LCD screen, knobs, and buttons for live
-          demonstrations, and I iterated the 3D-printed housing in SolidWorks until it constrained the magnet to
-          smooth vertical motion. The tuned controller held the magnet in stable levitation, and modeling first
-          meant that tuning on the hardware started from gains that already worked in simulation rather than from
-          trial and error.</p>
+        <p class="summary">Feedback control is hard to learn from equations alone, and students build
+          intuition faster when they can change a gain and immediately see a system respond. The objective of
+          this project was a magnetic levitation rig that demonstrates PID control interactively. To meet this
+          objective, I led the team&rsquo;s controller programming, starting with a Simulink model of the
+          levitating magnet&rsquo;s nonlinear dynamics that I used to select gains for levitation both above
+          and below the device. I then carried those gains to the hardware, where I programmed and tuned a PID
+          position controller that reads the magnet&rsquo;s height from an IR sensor. To make the rig
+          interactive, I programmed an Arduino interface with an LCD screen, knobs, and buttons for live
+          demonstrations, and I iterated the 3D-printed housing in SolidWorks until it constrained the magnet
+          to smooth vertical motion. In testing, the tuned controller held the magnet in stable levitation.
+          These results show the value of modeling first: tuning on the hardware started from gains that
+          already worked in simulation rather than from trial and error.</p>
 
         <nav class="pager" aria-label="Project navigation">
           <a class="btn btn--ghost" href="autonomous-vehicle-control.html">&larr; Autonomous Vehicle Planning and Control</a>

@@ -77,16 +77,20 @@
     <section class="section section--tight">
       <div class="wrap imrd">
 
-        <p class="summary">Flight data from an instrumented payload lets a rocket team check its design against what actually
-          happens in the air. The objective of this project was flight avionics that sense the payload&rsquo;s
-          environment in real time and log it onboard. I developed the flight software in C++ on a Teensy 4.1,
-          reading the sensors in real time and logging to a microSD card. Before committing to a flight board, I
-          captured the avionics schematic in KiCad and brought each sensor up on breadboard, including GPS, a BME680
-          environmental sensor, and an INA219 current monitor (Figure&nbsp;1). Once each sensor logged correctly, I
-          hand-wired the flight board on perfboard (Figure&nbsp;2, Table&nbsp;1) and designed the payload enclosure
-          in SolidWorks, checking it with built-in FEA to protect the electronics during flight and landing.
-          Bringing up each sensor on its own first meant that problems could be traced to a single component
-          before everything was wired together.</p>
+        <p class="summary">Flight data from an instrumented payload lets a rocket team check its design
+          against what actually happens in the air, and student rocketry is a hands-on way to build the
+          embedded and design skills that real flight systems depend on. The objective of this project was
+          flight avionics that sense the payload&rsquo;s environment in real time and log it onboard. To meet
+          this objective, I developed the flight software in C++ on a Teensy 4.1, reading the sensors in real
+          time and logging to a microSD card. Before committing to a flight board, I captured the avionics
+          schematic in KiCad and brought each sensor up on breadboard, including GPS, a BME680 environmental
+          sensor, and an INA219 current monitor (Figure&nbsp;1). Once each sensor logged correctly, I
+          hand-wired the flight board on perfboard and designed the payload enclosure in SolidWorks, checking
+          it with built-in FEA to protect the electronics during flight and landing. The result was a complete
+          avionics package that combined all three sensors with onboard logging on a single Teensy board
+          (Figure&nbsp;2, Table&nbsp;1). This result shows the value of incremental bring-up: because each
+          sensor worked on its own first, problems could be traced to a single component before everything was
+          wired together.</p>
 
         <figure class="figure--portrait">
           <img src="../assets/img/rocket/prototyping-electronics-board.jpg" alt="The system breadboarded for bring-up: Teensy 4.1, GPS module, a BME680 environmental sensor, an INA219 current sensor, a buzzer and a nine-volt battery, jumpered across two breadboards." width="750" height="1000" loading="lazy">
